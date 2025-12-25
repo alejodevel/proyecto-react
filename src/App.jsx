@@ -1,6 +1,7 @@
 import Navbar from "./components/navbar";
-// import Home from "./views/home";
-import Cart from "./components/Cart";
+import Home from "./views/home";
+import Pizza from "./views/Pizza";
+// import Cart from "./components/Cart";
 import Footer from "./components/footer";
 
 // import RegisterPage from "./pages/RegisterPage";
@@ -12,8 +13,9 @@ function App() {
   return (
     <>
       <Navbar />
-      <Cart />
-      {/* <Home /> /> */}
+      {/* <Cart /> /> */}
+      <Home />
+      <Pizza />
       {/* <RegisterPage /> */}
       {/* <LoginPage /> */}
       <Footer />

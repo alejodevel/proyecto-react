@@ -1,8 +1,20 @@
+import { useEffect, useState } from "react";
 import Header from "./header";
 import CardPizza from "./cardpizza";
-import { pizzas } from "../data/pizzas";
 
 const Home = () => {
+  const [pizzas, setPizzas] = useState([]);
+
+  useEffect(() => {
+    const getPizzas = async () => {
+      const res = await fetch("http://localhost:5000/api/pizzas");
+      const data = await res.json();
+      setPizzas(data);
+    };
+
+    getPizzas();
+  }, []);
+
   return (
     <>
       <Header />
@@ -28,4 +40,3 @@ const Home = () => {
 };
 
 export default Home;
-
