@@ -1,6 +1,6 @@
 import Navbar from "./components/navbar";
 import Home from "./views/home";
-import Pizza from "./views/Pizza";
+import Pizza from "./views/pizza";
 // import Cart from "./components/Cart";
 import Footer from "./components/footer";
 
