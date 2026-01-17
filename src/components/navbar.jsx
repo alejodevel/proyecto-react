@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { formatNumber } from "../utils/format";
 
 const Navbar = () => {
@@ -6,26 +7,32 @@ const Navbar = () => {
 
   return (
     <nav className="navbar navbar-dark bg-dark px-4">
-      <span className="navbar-brand mb-0 h1">Pizzería Mamma Mia!</span>
+      <Link to="/" className="navbar-brand">
+        🍕 Pizzería Mamma Mía
+      </Link>
 
-      <div className="d-flex gap-2">
-        <button className="btn btn-warning">🍕 Home</button>
-
-        {token ? (
+      <div className="d-flex gap-3 align-items-center">
+        {!token ? (
           <>
-            <button className="btn btn-outline-light">🔓 Profile</button>
-            <button className="btn btn-outline-light">🔒 Logout</button>
+            <Link to="/login" className="btn btn-outline-light">
+              🔐 Login
+            </Link>
+            <Link to="/register" className="btn btn-outline-light">
+              📝 Register
+            </Link>
           </>
         ) : (
           <>
-            <button className="btn btn-outline-light">🔐 Login</button>
-            <button className="btn btn-outline-light">🔐 Register</button>
+            <Link to="/profile" className="btn btn-outline-light">
+              👤 Profile
+            </Link>
+            <button className="btn btn-outline-light">🔓 Logout</button>
           </>
         )}
 
-        <button className="btn btn-success">
+        <Link to="/cart" className="btn btn-success">
           🛒 Total: ${formatNumber(total)}
-        </button>
+        </Link>
       </div>
     </nav>
   );

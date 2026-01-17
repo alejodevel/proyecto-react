@@ -34,13 +34,9 @@ const Pizza = () => {
             ))}
           </ul>
 
-          <h4 className="fw-bold mt-3">
-            Precio: ${formatNumber(pizza.price)}
-          </h4>
+          <h4 className="fw-bold mt-3">Precio: ${formatNumber(pizza.price)}</h4>
 
-          <button className="btn btn-dark mt-3">
-            Añadir 🛒
-          </button>
+          <button className="btn btn-dark mt-3">Añadir 🛒</button>
         </div>
       </div>
     </div>

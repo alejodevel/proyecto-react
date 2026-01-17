@@ -8,9 +8,7 @@ const Cart = () => {
   const increase = (id) => {
     setCart(
       cart.map((pizza) =>
-        pizza.id === id
-          ? { ...pizza, count: pizza.count + 1 }
-          : pizza
+        pizza.id === id ? { ...pizza, count: pizza.count + 1 } : pizza
       )
     );
   };
@@ -19,18 +17,13 @@ const Cart = () => {
     setCart(
       cart
         .map((pizza) =>
-          pizza.id === id
-            ? { ...pizza, count: pizza.count - 1 }
-            : pizza
+          pizza.id === id ? { ...pizza, count: pizza.count - 1 } : pizza
         )
         .filter((pizza) => pizza.count > 0)
     );
   };
 
-  const total = cart.reduce(
-    (acc, pizza) => acc + pizza.price * pizza.count,
-    0
-  );
+  const total = cart.reduce((acc, pizza) => acc + pizza.price * pizza.count, 0);
 
   return (
     <div className="container mt-4">

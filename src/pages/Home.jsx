@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import Header from "./header";
-import CardPizza from "./cardpizza";
+import Header from "../views/header";
+import CardPizza from "../views/cardpizza";
 
 const Home = () => {
   const [pizzas, setPizzas] = useState([]);
