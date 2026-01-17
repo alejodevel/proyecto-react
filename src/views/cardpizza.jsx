@@ -1,6 +1,6 @@
 import { formatNumber } from "../utils/format";
 
-const CardPizza = ({ id, name, price, ingredients, img, desc }) => {
+const CardPizza = ({ id, name, price, ingredients, img, desc, onAdd }) => {
   return (
     <div className="card h-100 shadow-sm">
       <img src={img} className="card-img-top" alt={name} />
@@ -29,7 +29,11 @@ const CardPizza = ({ id, name, price, ingredients, img, desc }) => {
           <button className="btn btn-outline-dark btn-sm">
             Ver más 👀
           </button>
-          <button className="btn btn-dark btn-sm">
+
+          <button
+            className="btn btn-dark btn-sm"
+            onClick={onAdd}
+          >
             Añadir 🛒
           </button>
         </div>

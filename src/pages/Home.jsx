@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import Header from "../views/header";
 import CardPizza from "../views/cardpizza";
+import { useCart } from "../context/CartContext";
 
 const Home = () => {
   const [pizzas, setPizzas] = useState([]);
+  const { addToCart } = useCart();
 
   useEffect(() => {
     const getPizzas = async () => {
@@ -30,6 +32,7 @@ const Home = () => {
                 ingredients={pizza.ingredients}
                 img={pizza.img}
                 desc={pizza.desc}
+                onAdd={() => addToCart(pizza)}
               />
             </div>
           ))}
@@ -40,3 +43,4 @@ const Home = () => {
 };
 
 export default Home;
+
