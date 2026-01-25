@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { formatNumber } from "../utils/format";
 import { useCart } from "../context/CartContext";
+import { useUser } from "../context/UserContext";
 
 const Navbar = () => {
   const { total } = useCart();
-  const token = false;
+  const { token, logout } = useUser();
 
   return (
     <nav className="navbar navbar-dark bg-dark px-4">
@@ -27,7 +28,9 @@ const Navbar = () => {
             <Link to="/profile" className="btn btn-outline-light">
               👤 Profile
             </Link>
-            <button className="btn btn-outline-light">🔓 Logout</button>
+            <button className="btn btn-outline-light" onClick={logout}>
+              🔓 Logout
+            </button>
           </>
         )}
 
@@ -40,4 +43,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

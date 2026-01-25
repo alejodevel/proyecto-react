@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-// Pages
 import Home from "./pages/Home";
 import Register from "./pages/RegisterPage";
 import Login from "./pages/LoginPage";
@@ -9,33 +8,63 @@ import Pizza from "./pages/Pizza.jsx";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound.jsx";
 
-// Components
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
-// Context
 import { CartProvider } from "./context/CartContext";
+import { UserProvider } from "./context/UserContext";
+
+import ProtectedRoute from "./routes/ProtectedRoute";
+import PublicRoute from "./routes/PublicRoute";
 
 function App() {
   return (
-    <CartProvider>
-      <BrowserRouter>
-        <Navbar />
+    <UserProvider>
+      <CartProvider>
+        <BrowserRouter>
+          <Navbar />
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/pizza/p001" element={<Pizza />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/404" element={<NotFound />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+          <Routes>
+            <Route path="/" element={<Home />} />
 
-        <Footer />
-      </BrowserRouter>
-    </CartProvider>
+            <Route
+              path="/login"
+              element={
+                <PublicRoute>
+                  <Login />
+                </PublicRoute>
+              }
+            />
+
+            <Route
+              path="/register"
+              element={
+                <PublicRoute>
+                  <Register />
+                </PublicRoute>
+              }
+            />
+
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/pizza/:id" element={<Pizza />} />
+
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route path="/404" element={<NotFound />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+
+          <Footer />
+        </BrowserRouter>
+      </CartProvider>
+    </UserProvider>
   );
 }
 

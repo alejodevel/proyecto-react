@@ -1,13 +1,12 @@
-import { useCart } from "../context/CartContext";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
+import { useUser } from "../context/UserContext";
 import { formatNumber } from "../utils/format";
 
 const Cart = () => {
-  const {
-    cart,
-    increaseQuantity,
-    decreaseQuantity,
-    total,
-  } = useCart();
+  const { cart, addToCart, decreaseQuantity, total } = useContext(CartContext);
+
+  const { token } = useUser();
 
   return (
     <div className="container mt-4">
@@ -40,7 +39,7 @@ const Cart = () => {
 
                 <button
                   className="btn btn-sm btn-outline-success"
-                  onClick={() => increaseQuantity(pizza.id)}
+                  onClick={() => addToCart(pizza)}
                 >
                   +
                 </button>
@@ -52,7 +51,9 @@ const Cart = () => {
 
           <h4>Total: ${formatNumber(total)}</h4>
 
-          <button className="btn btn-dark mt-2">Pagar</button>
+          <button className="btn btn-dark mt-2" disabled={!token}>
+            {token ? "Pagar" : "Inicia sesión para pagar"}
+          </button>
         </>
       )}
     </div>
@@ -60,6 +61,3 @@ const Cart = () => {
 };
 
 export default Cart;
-
-
-

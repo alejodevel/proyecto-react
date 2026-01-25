@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { formatNumber } from "../utils/format";
 
 const CardPizza = ({ id, name, price, ingredients, img, desc, onAdd }) => {
@@ -8,9 +9,7 @@ const CardPizza = ({ id, name, price, ingredients, img, desc, onAdd }) => {
       <div className="card-body d-flex flex-column">
         <h5 className="card-title text-capitalize">{name}</h5>
 
-        <p className="card-text small text-muted">
-          {desc}
-        </p>
+        <p className="card-text small text-muted">{desc}</p>
 
         <hr />
 
@@ -21,19 +20,14 @@ const CardPizza = ({ id, name, price, ingredients, img, desc, onAdd }) => {
           ))}
         </ul>
 
-        <h5 className="mt-auto fw-bold">
-          Precio: ${formatNumber(price)}
-        </h5>
+        <h5 className="mt-auto fw-bold">Precio: ${formatNumber(price)}</h5>
 
         <div className="d-flex justify-content-between mt-3">
-          <button className="btn btn-outline-dark btn-sm">
+          <Link to={`/pizza/${id}`} className="btn btn-outline-dark btn-sm">
             Ver más 👀
-          </button>
+          </Link>
 
-          <button
-            className="btn btn-dark btn-sm"
-            onClick={onAdd}
-          >
+          <button className="btn btn-dark btn-sm" onClick={onAdd}>
             Añadir 🛒
           </button>
         </div>
@@ -43,4 +37,3 @@ const CardPizza = ({ id, name, price, ingredients, img, desc, onAdd }) => {
 };
 
 export default CardPizza;
-
