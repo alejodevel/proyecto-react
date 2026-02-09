@@ -1,74 +1,28 @@
 import { useState } from "react";
+import { useUser } from "../context/UserContext";
 
 const RegisterPage = () => {
+  const { register } = useUser();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (!email || !password || !confirmPassword) {
-      alert("Todos los campos son obligatorios!");
-      return;
-    }
-
-    if (password.length < 6) {
-      alert("La contraseña debe tener al menos 6 caracteres!");
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      alert("Las contraseñas no coinciden!");
-      return;
-    }
-
-    alert("Registro exitoso!");
+    register(email, password);
   };
 
   return (
     <div className="container mt-5">
-      <h2>Registro</h2>
+      <h2>Register</h2>
 
-      <form onSubmit={handleSubmit} className="mt-4">
-
-        <div className="mb-3">
-          <label className="form-label">Email</label>
-          <input
-            type="email"
-            className="form-control"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
-
-        <div className="mb-3">
-          <label className="form-label">Contraseña</label>
-          <input
-            type="password"
-            className="form-control"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </div>
-
-        <div className="mb-3">
-          <label className="form-label">Confirma la contraseña</label>
-          <input
-            type="password"
-            className="form-control"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-          />
-        </div>
-
-        <button className="btn btn-primary" type="submit">
-          Registrar
-        </button>
-
+      <form onSubmit={handleSubmit}>
+        <input className="form-control mb-2" placeholder="Email" onChange={e => setEmail(e.target.value)} />
+        <input className="form-control mb-2" type="password" placeholder="Password" onChange={e => setPassword(e.target.value)} />
+        <button className="btn btn-dark">Register</button>
       </form>
     </div>
   );
 };
 
 export default RegisterPage;
+
